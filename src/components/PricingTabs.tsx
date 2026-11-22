@@ -18,7 +18,7 @@ const oneTime = [
   {
     name: "Landing Page",
     pages: ["1 pager"],
-    prices: [1000],
+    prices: [2000],
     desc: "Perfect for new businesses needing a premium online presence fast. A beautifully crafted single-page website designed to convert visitors into clients.",
     features: [
       "Clean single-page layout designed to convert visitors fast.",
