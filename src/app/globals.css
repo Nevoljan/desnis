@@ -115,6 +115,29 @@ button:not(:disabled),
   opacity: 0;
 }
 
+/* Entrance for above-the-fold content, see components/Rise.tsx. Only transform is
+   animated, so the text is painted with the first frame. */
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise > * {
+    animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .rise > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .rise > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .rise > :nth-child(n + 4) {
+    animation-delay: 180ms;
+  }
+}
+
 /* Frosted-glass surfaces. Kept in @layer components so Tailwind `hover:bg-*`
    utilities can override the background on interactive elements. */
 @layer components {

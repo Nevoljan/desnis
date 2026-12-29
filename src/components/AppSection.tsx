@@ -154,7 +154,7 @@ export function AppSection() {
                     poster={assets.outliersAppPoster}
                     muted
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     aria-label="Outliers iOS app: home, members, chat, events, and business screens"
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}

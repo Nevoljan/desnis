@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { BackgroundVideo } from "./BackgroundVideo";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
+import { Rise } from "./Rise";
 import { ShowcaseCarousel } from "./ShowcaseCarousel";
 import { SiteAnalyzer } from "./SiteAnalyzer";
 import { assets } from "@/lib/assets";
@@ -10,17 +12,7 @@ export function Hero() {
     <section className="relative isolate overflow-hidden pt-32 lg:pt-40">
       {/* Night-sky backdrop for the first section */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[880px]">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={assets.heroVideoPoster}
-          className="absolute inset-0 size-full object-cover"
-        >
-          <source src={assets.heroVideoWebm} type="video/webm" />
-          <source src={assets.heroVideoMp4} type="video/mp4" />
-        </video>
+        <BackgroundVideo />
         {/* Blue-grey tint to match the Figma overlay */}
         <div className="absolute inset-0 bg-[rgb(31,44,50)]/75" />
         {/* Radial vignette + fade into the page background */}
@@ -31,7 +23,7 @@ export function Hero() {
       <div className="absolute inset-x-0 top-24 h-px bg-white/10" />
 
       <Container>
-       <Reveal stagger={0.12}>
+       <Rise>
         {/* "Meet the team" pill */}
         <a
           href="#"
@@ -84,7 +76,7 @@ export function Hero() {
           team could save.
         </p>
         <SiteAnalyzer />
-       </Reveal>
+       </Rise>
       </Container>
 
       {/* Showcase carousel — auto-scrolls, drag to scrub, releases back to auto */}
