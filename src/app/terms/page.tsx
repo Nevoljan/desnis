@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — DES/NIS",
-  description: "The terms that govern your use of the DES/NIS website.",
+  title: "Terms of Service",
+  description: "The terms that govern your use of the Desnis website.",
   // Self-canonical: without this the page inherits the root layout's
   // canonical ("/"), which tells Google it's a duplicate of the homepage.
   alternates: { canonical: "/terms" },

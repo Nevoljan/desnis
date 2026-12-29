@@ -61,7 +61,7 @@ export function Footer() {
       </div>
 
       <Container className="flex flex-col items-start gap-3 pb-10 pt-2">
-        <p className="text-sm text-white/65">© 2026 DES/NIS All rights reserved.</p>
+        <p className="text-sm text-white/65">© 2026 Desnis. All rights reserved.</p>
         <nav className="flex items-center gap-6 text-sm text-white/65">
           <Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link>
           <Link href="/terms" className="transition-colors hover:text-white">Terms of Service</Link>

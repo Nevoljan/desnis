@@ -63,7 +63,7 @@ export function FooterWordmark() {
       ref={svgRef}
       viewBox={WORDMARK_VIEWBOX}
       className="h-auto w-full select-none text-white/45"
-      aria-label="DES/NIS"
+      aria-label="Desnis"
       role="img"
     >
       {WORDMARK_GLYPHS.map((g, i) => (

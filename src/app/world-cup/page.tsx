@@ -12,7 +12,7 @@ import { WorldCupPaper } from "@/components/WorldCupPaper";
 import { WorldCupFanFavorite } from "@/components/WorldCupFanFavorite";
 
 export const metadata: Metadata = {
-  title: "The Countdown is on! — DES/NIS",
+  title: "The Countdown is on!",
   description:
     "2026 WC Edition. Beat up the player you don\u2019t want taking home the trophy!",
   // Self-canonical: without this the page inherits the root layout's

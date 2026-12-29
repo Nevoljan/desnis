@@ -22,22 +22,23 @@ export const metadata: Metadata = {
   // inherited by every route, so each page would declare the homepage as its
   // canonical and Google would treat them all as homepage duplicates. Each
   // page (including the homepage, in app/page.tsx) sets its own instead.
-  title: "DES/NIS — A hands-on web team",
+  // The brand is spelled "Desnis" for search, not "DES/NIS": the slash splits it
+  // into two words, so Google never matched the name people actually type.
+  title: {
+    default: "Desnis - Web Design, Development & SEO Agency",
+    template: "Desnis - %s",
+  },
   description:
-    "We combine deep industry experience with AI to design, build, and launch digital experiences faster.",
+    "Desnis is a hands-on web agency. We design, build and launch custom websites and iOS apps faster with AI, and help you rank on Google and AI search.",
+  // No title/description here: Next fills both from each page's own metadata.
+  // Setting them made every page share the homepage's social preview text.
   openGraph: {
-    title: "DES/NIS — A hands-on web team",
-    description:
-      "We combine deep industry experience with AI to design, build, and launch digital experiences faster.",
-    url: "https://desnis.com",
-    siteName: "DES/NIS",
+    url: "./",
+    siteName: "Desnis",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DES/NIS — A hands-on web team",
-    description:
-      "We combine deep industry experience with AI to design, build, and launch digital experiences faster.",
   },
 };
 

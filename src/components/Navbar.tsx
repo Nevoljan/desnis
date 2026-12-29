@@ -97,8 +97,8 @@ export function Navbar() {
           <Container className="flex items-center justify-between py-6">
           {/* Logo + left-aligned nav */}
           <div className="flex items-center gap-9">
-            <Link href="/" aria-label="DES/NIS home" className="inline-block transition-opacity hover:opacity-80">
-              <Image src={assets.logoMark} alt="DES/NIS" width={24} height={24} className="h-6 w-6 max-w-none" />
+            <Link href="/" aria-label="Desnis home" className="inline-block transition-opacity hover:opacity-80">
+              <Image src={assets.logoMark} alt="Desnis" width={24} height={24} className="h-6 w-6 max-w-none" />
             </Link>
 
             <nav className="hidden items-center gap-9 text-base font-light text-white/65 lg:flex">

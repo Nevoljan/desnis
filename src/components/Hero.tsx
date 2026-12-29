@@ -73,8 +73,8 @@ export function Hero() {
             .
           </h1>
           <p className="max-w-[278px] text-lg font-light leading-7 text-white/65 lg:mt-6">
-            We combine deep industry experience with AI to design, build, and
-            launch digital experiences faster.
+            Desnis combines deep industry experience with AI to design, build,
+            and launch digital experiences faster.
           </p>
         </div>
 

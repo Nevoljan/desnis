@@ -8,8 +8,9 @@ import { assets } from "@/lib/assets";
 import { CALENDLY_URL } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Get in touch — DES/NIS",
-  description: "Tell us about your project and we'll get back to you.",
+  title: "Contact Us",
+  description:
+    "Starting something new or improving the website you have? Tell Desnis about your project and we'll get back to you fast.",
   // Self-canonical: without this the page inherits the root layout's
   // canonical ("/"), which tells Google it's a duplicate of the homepage.
   alternates: { canonical: "/contact" },

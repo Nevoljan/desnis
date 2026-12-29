@@ -12,7 +12,7 @@ const BASE_URL = "https://desnis.com";
 // /world-cup is intentionally absent — it's `hidden lg:block`, so under
 // mobile-first indexing it would be crawled as a near-empty page.
 const LAST_MODIFIED = {
-  home: "2026-07-04",
+  home: "2026-12-29",
   contact: "2026-07-03",
   privacy: "2026-06-24",
   terms: "2026-06-24",

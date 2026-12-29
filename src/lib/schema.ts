@@ -1,4 +1,4 @@
-// JSON-LD for the DES/NIS brand entity.
+// JSON-LD for the Desnis brand entity.
 //
 // Google needs something that ties this host to a *named* thing. Without it the
 // domain is an unlabelled server that happens to return HTML, which is roughly
@@ -8,8 +8,14 @@
 
 const BASE_URL = "https://desnis.com";
 
+// "Desnis" is the name because that is what people type. The logo's "DES/NIS"
+// reads as two words to a search engine, so it is listed as an alternate, in
+// order of preference and ending with the bare domain as Google's docs suggest.
+const NAME = "Desnis";
+const ALTERNATE_NAMES = ["Desnis Agency", "DES/NIS", "desnis.com"];
+
 const DESCRIPTION =
-  "We combine deep industry experience with AI to design, build, and launch digital experiences faster.";
+  "Desnis is a hands-on web agency. We design, build and launch custom websites and iOS apps faster with AI, and help you rank on Google and AI search.";
 
 export const siteSchema = {
   "@context": "https://schema.org",
@@ -17,7 +23,8 @@ export const siteSchema = {
     {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,
-      name: "DES/NIS",
+      name: NAME,
+      alternateName: ALTERNATE_NAMES,
       url: BASE_URL,
       description: DESCRIPTION,
       email: "veljko@desnis.com",
@@ -30,6 +37,15 @@ export const siteSchema = {
         contentUrl: `${BASE_URL}/icon.svg`,
       },
       image: { "@id": `${BASE_URL}/#logo` },
+      // Mirrors the services listed on the homepage.
+      knowsAbout: [
+        "Web design",
+        "Web development",
+        "iOS app development",
+        "SEO",
+        "Answer engine optimization",
+        "Social media content",
+      ],
       // Where Google corroborates the brand against profiles it already trusts.
       // The LinkedIn company page lists desnis.com as its website, so the two
       // confirm each other. Only *organisation* profiles belong here — personal
@@ -41,7 +57,8 @@ export const siteSchema = {
       "@type": "WebSite",
       "@id": `${BASE_URL}/#website`,
       url: BASE_URL,
-      name: "DES/NIS",
+      name: NAME,
+      alternateName: ALTERNATE_NAMES,
       description: DESCRIPTION,
       publisher: { "@id": `${BASE_URL}/#organization` },
       inLanguage: "en",
