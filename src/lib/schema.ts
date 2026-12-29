@@ -1,3 +1,5 @@
+import type { Service } from "./services";
+
 // JSON-LD for the Desnis brand entity.
 //
 // Google needs something that ties this host to a *named* thing. Without it the
@@ -7,6 +9,7 @@
 // Google file the site under a brand rather than as an anonymous page.
 
 const BASE_URL = "https://desnis.com";
+const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 
 // "Desnis" is the name because that is what people type. The logo's "DES/NIS"
 // reads as two words to a search engine, so it is listed as an alternate, in
@@ -22,7 +25,7 @@ export const siteSchema = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
+      "@id": ORGANIZATION_ID,
       name: NAME,
       alternateName: ALTERNATE_NAMES,
       url: BASE_URL,
@@ -60,8 +63,30 @@ export const siteSchema = {
       name: NAME,
       alternateName: ALTERNATE_NAMES,
       description: DESCRIPTION,
-      publisher: { "@id": `${BASE_URL}/#organization` },
+      publisher: { "@id": ORGANIZATION_ID },
       inLanguage: "en",
     },
   ],
 };
+
+/** JSON-LD for one service page, tied to the Organization above by its @id. */
+export function serviceSchema(service: Service) {
+  const url = `${BASE_URL}${service.href}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url,
+    // The full Organization is only on the homepage. Name and URL are repeated
+    // so this page still says who the provider is when it is read on its own.
+    provider: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: NAME,
+      url: BASE_URL,
+    },
+  };
+}

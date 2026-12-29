@@ -8,7 +8,7 @@ import { assets } from "@/lib/assets";
 
 gsap.registerPlugin(TextPlugin);
 
-const TITLE = "Custom Websites That Rank — DES/NIS";
+const TITLE = "Desnis - Custom Websites That Rank";
 const DESC =
   "One hands-on team for your entire web presence. We design, build, and optimize fast, custom sites that rank on Google and AI search — and turn visitors into clients.";
 
@@ -45,7 +45,7 @@ export function SearchCard() {
         <div className="mt-2.5 flex items-center gap-1.5">
           <Image src={assets.tokenEcosystemIcon} alt="" width={12} height={12} className="size-3 shrink-0 rounded-full" />
           <div className="leading-tight">
-            <p className="text-[8px] text-white/75">DES/NIS</p>
+            <p className="text-[8px] text-white/75">Desnis</p>
             <p className="text-[7px] text-white/75">
               <span className="font-bold">Annonce</span> · desnis.com/
             </p>

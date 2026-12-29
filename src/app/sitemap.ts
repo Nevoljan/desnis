@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SERVICES } from "@/lib/services";
 
 // The apex (desnis.com) is the canonical host — www 308-redirects to it, so the
 // sitemap must list apex URLs (same host it's served from, no redirects).
@@ -6,13 +7,14 @@ const BASE_URL = "https://desnis.com";
 
 // Real per-page dates, bumped by hand when a page's content actually changes.
 // Deliberately NOT `new Date()`: that stamps every page with the build time, so
-// each deploy claims all four pages changed. Google spots sitemaps whose lastmod
+// each deploy claims every page changed. Google spots sitemaps whose lastmod
 // is always "now" and stops trusting the field altogether.
 //
 // /world-cup is intentionally absent — it's `hidden lg:block`, so under
 // mobile-first indexing it would be crawled as a near-empty page.
 const LAST_MODIFIED = {
   home: "2026-12-29",
+  services: "2026-12-29",
   contact: "2026-07-03",
   privacy: "2026-06-24",
   terms: "2026-06-24",
@@ -26,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...Object.values(SERVICES).map((service) => ({
+      url: `${BASE_URL}${service.href}`,
+      lastModified: LAST_MODIFIED.services,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${BASE_URL}/contact`,
       lastModified: LAST_MODIFIED.contact,
