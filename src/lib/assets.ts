@@ -85,6 +85,7 @@ export const assets = {
     veneda: { img: `${base}/showcase/veneda.webp`, logo: `${base}/showcase/veneda-logo.png` },
     invertolux: { img: `${base}/showcase/invertolux-v2.webp`, logo: `${base}/showcase/invertolux-logo.svg` },
     peakEnergy: { img: `${base}/showcase/peak-energy.webp`, logo: `${base}/showcase/peak-energy-logo.png` },
+    agol: { img: `${base}/showcase/agol.webp`, logo: `${base}/showcase/agol-logo.png` },
   },
 
   // /world-cup — 2026 WC Edition frame. Assets are WebP (alpha preserved),

@@ -37,6 +37,7 @@ const cards: Card[] = [
   { name: "Veneda", img: sc.veneda.img, href: "https://www.veneda.rs/", logo: sc.veneda.logo, logoW: 96, logoH: 24, color: "#442d1c" },
   { name: "Invertolux", img: sc.invertolux.img, href: "https://www.invertolux.com/", logo: sc.invertolux.logo, logoW: 95, logoH: 16, color: "#b4b4b4" },
   { name: "Peak Energy", img: sc.peakEnergy.img, href: "https://www.peakenergyfzco.com/", logo: sc.peakEnergy.logo, logoW: 82, logoH: 24, color: "#313234" },
+  { name: "African Gas & Oil", img: sc.agol.img, href: "https://www.agol.co.ke/", logo: sc.agol.logo, logoW: 95, logoH: 35, color: "#5d5d5c" },
 ];
 
 const AUTO_SPEED = 0.05; // px per ms — continuous leftward drift
