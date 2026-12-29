@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Stats } from "@/components/PageShell";
 import { SearchCard } from "@/components/SearchCard";
 import { ServicePage, ServicePlans, ServicePoints, ServiceSection } from "@/components/ServicePage";
+import { CASE_STUDIES } from "@/lib/caseStudies";
 import { SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -9,6 +11,8 @@ export const metadata: Metadata = {
   description: SERVICES.seo.description,
   alternates: { canonical: SERVICES.seo.href },
 };
+
+const vilindent = CASE_STUDIES.find(({ slug }) => slug === "vilindent")!.results!;
 
 export default function SeoAeoPage() {
   return (
@@ -73,11 +77,28 @@ export default function SeoAeoPage() {
       </ServiceSection>
 
       <ServiceSection
+        title="An example: Vilindent"
+        intro={
+          <>
+            Vilindent is a dental practice in Niš. Before we rebuilt its website it did not rank on
+            Google. A month and a half later it was on the first page. Read{" "}
+            <Link href="/work/vilindent">what we did</Link>.
+          </>
+        }
+      >
+        <Stats items={vilindent.stats} />
+        <p className="mt-10 max-w-[680px] text-sm font-light leading-6 text-white/65">
+          {vilindent.source} Every city and industry is different, so this is an example and not a
+          promise.
+        </p>
+      </ServiceSection>
+
+      <ServiceSection
         title="How we can help"
         intro={
           <>
             Search work can be part of a new website, or something you add to the one you already
-            have. Prices are on our <Link href="/#pricing">pricing list</Link>.
+            have. Prices are on our <Link href="/pricing">pricing page</Link>.
           </>
         }
       >

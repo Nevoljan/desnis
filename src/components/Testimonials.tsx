@@ -90,7 +90,7 @@ function ClipCard({ item, onOpen }: { item: Item; onOpen: () => void }) {
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className="absolute inset-0 size-full object-cover"
       />
       {/* Darkening gradient for legibility */}

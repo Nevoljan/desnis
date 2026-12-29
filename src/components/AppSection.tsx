@@ -37,7 +37,11 @@ const TIMELINE = [
 // Skips the empty first half second.
 const LOOP_START = 0.5;
 
-export function AppSection() {
+const HOME_LEAD =
+  "We design, build, and launch iPhone apps end to end. Outliers is the members app we made for Lukas Pakter, who you just heard from.";
+
+/** `lead` replaces the homepage text, which points back at the testimonials above it. */
+export function AppSection({ lead = HOME_LEAD }: { lead?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const holdAutoplay = useRef(false);
   const [active, setActive] = useState(-1);
@@ -115,10 +119,7 @@ export function AppSection() {
                 <br />
                 This one took <span className={`font-serif italic ${styles.serif}`}>30 days</span>.
               </h2>
-              <p className={`text-lg font-light leading-7 text-white/65 ${styles.lead}`}>
-                We design, build, and launch iPhone apps end to end. Outliers is the members app we
-                made for Lukas Pakter, who you just heard from.
-              </p>
+              <p className={`text-lg font-light leading-7 text-white/65 ${styles.lead}`}>{lead}</p>
               <ul className={styles.tags} aria-label="What we built for Outliers">
                 {TAGS.map((tag, index) => (
                   <li key={tag.name}>
@@ -154,7 +155,7 @@ export function AppSection() {
                     poster={assets.outliersAppPoster}
                     muted
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     aria-label="Outliers iOS app: home, members, chat, events, and business screens"
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { ContactForm } from "@/components/ContactForm";
 import { Navbar } from "@/components/Navbar";
-import { Reveal } from "@/components/Reveal";
+import { Rise } from "@/components/Rise";
 import { flowHover } from "@/components/ui/flow-hover-button";
 import { assets } from "@/lib/assets";
 import { CALENDLY_URL } from "@/lib/contact";
@@ -28,17 +29,7 @@ export default async function ContactPage({
     <main className="relative min-h-screen overflow-hidden bg-ink">
       {/* Same video as the hero, used as the page background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={assets.heroVideoPoster}
-          className="absolute inset-0 size-full object-cover"
-        >
-          <source src={assets.heroVideoWebm} type="video/webm" />
-          <source src={assets.heroVideoMp4} type="video/mp4" />
-        </video>
+        <BackgroundVideo />
         <div className="absolute inset-0 bg-[rgb(31,44,50)]/80" />
         <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(11,11,12,0)_0%,rgba(11,11,12,0.5)_60%,#0b0b0c_100%)]" />
       </div>
@@ -50,7 +41,7 @@ export default async function ContactPage({
 
       <div className="relative z-10 mx-auto grid min-h-screen max-w-[1240px] grid-cols-1 items-stretch gap-12 px-6 pb-12 pt-28 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pb-16 lg:pt-32">
         {/* Left — copy + contact info (staggers up on load) */}
-        <Reveal className="flex flex-col" start="top 95%">
+        <Rise className="flex flex-col">
           <h1 className="text-[40px] leading-[1.05] tracking-[-1.6px] sm:text-[52px] lg:text-[60px]">
             Get in touch
           </h1>
@@ -82,7 +73,7 @@ export default async function ContactPage({
                   <Image src={assets.avatar1} alt="" width={24} height={24} className="size-full object-cover" />
                 </span>
                 <span className="-ml-1.5 size-6 overflow-hidden rounded-full border-[0.75px] border-white bg-white">
-                  <Image src={assets.avatar3} alt="" width={24} height={24} className="size-full object-cover" />
+                  <Image src={assets.avatar2} alt="" width={24} height={24} className="size-full object-cover" />
                 </span>
               </span>
               <span className="text-sm font-semibold">Book a call</span>
@@ -102,16 +93,16 @@ export default async function ContactPage({
               </div>
               <div className="flex gap-2">
                 <dt className="text-white">Location:</dt>
-                <dd>Belgrade, Serbia</dd>
+                <dd>Niš, Serbia</dd>
               </div>
             </dl>
           </div>
-        </Reveal>
+        </Rise>
 
         {/* Right — form (fades in just after the copy) */}
-        <Reveal className="w-full lg:justify-self-end lg:max-w-[520px]" start="top 95%" delay={0.15}>
+        <Rise className="w-full lg:justify-self-end lg:max-w-[520px]">
           <ContactForm initialPlan={initialPlan} />
-        </Reveal>
+        </Rise>
       </div>
     </main>
   );

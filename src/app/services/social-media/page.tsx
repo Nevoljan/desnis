@@ -42,7 +42,7 @@ export default function SocialMediaPage() {
             },
             {
               title: "Brand collateral",
-              text: "Collateral is the other material a company uses to present itself, such as presentations, brochures and business cards. If you need something specific, ask us about it.",
+              text: "Collateral is everything else a company uses to present itself: presentations and pitch decks, a logo and the rules for using it, brochures. Tell us what you need and we will say if it’s for us.",
             },
           ]}
         />
@@ -79,11 +79,23 @@ export default function SocialMediaPage() {
       />
 
       <ServiceSection
+        title="It starts with the logo"
+        intro={
+          <>
+            If the brand itself isn’t there yet, we start with it. For{" "}
+            <Link href="/work/alta-napa">Alta Napa</Link>, a wine exporter from California, we drew 20
+            logo variations before one was approved. The website came after that.
+          </>
+        }
+        aside={<ClientCard name="Alta Napa" className="max-sm:w-full" sizes="(min-width: 640px) 278px, 100vw" />}
+      />
+
+      <ServiceSection
         title="How to order"
         intro={
           <>
             Social media and collateral are paid for in tokens, and one token is one hour of work.
-            Prices are on our <Link href="/#pricing">pricing list</Link>.
+            Prices are on our <Link href="/pricing">pricing page</Link>.
           </>
         }
       >

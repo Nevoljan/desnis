@@ -68,7 +68,7 @@ export default function WebDesignDevelopmentPage() {
         intro={
           <>
             It depends on how much you have to say, and on how many different searches you want to
-            be found for. Prices for both are on our <Link href="/#pricing">pricing list</Link>.
+            be found for. Prices for both are on our <Link href="/pricing">pricing page</Link>.
           </>
         }
       >

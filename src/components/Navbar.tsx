@@ -8,12 +8,12 @@ import { flowHover } from "@/components/ui/flow-hover-button";
 import { assets } from "@/lib/assets";
 import { WHATSAPP_URL } from "@/lib/contact";
 
-// Absolute hrefs so the nav also works from other routes (e.g. /contact),
-// returning to the matching section on the home page.
 const links = [
-  { label: "What we do", href: "/#what-we-do" },
-  { label: "Our work", href: "/#our-work" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "What we do", href: "/services" },
+  { label: "Our work", href: "/work" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
 ];
 
 export function Navbar() {

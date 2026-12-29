@@ -1,4 +1,5 @@
 import { Container } from "./Container";
+import { MadeCard } from "./Made";
 import { Reveal } from "./Reveal";
 import { PricingTabs } from "./PricingTabs";
 
@@ -17,6 +18,10 @@ export function Pricing() {
         </Reveal>
 
         <PricingTabs />
+
+        <Reveal>
+          <MadeCard className="mt-20 lg:mt-24" />
+        </Reveal>
       </Container>
     </section>
   );

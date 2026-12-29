@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { CASE_STUDIES } from "@/lib/caseStudies";
+import { INSIGHTS } from "@/lib/insights";
 import { SERVICES } from "@/lib/services";
 
 // The apex (desnis.com) is the canonical host — www 308-redirects to it, so the
@@ -15,10 +17,19 @@ const BASE_URL = "https://desnis.com";
 const LAST_MODIFIED = {
   home: "2026-12-29",
   services: "2026-12-29",
-  contact: "2026-07-03",
+  work: "2026-12-29",
+  pricing: "2026-12-29",
+  energy: "2026-12-29",
+  about: "2026-12-29",
+  izradaSajta: "2026-12-29",
+  contact: "2026-12-29",
   privacy: "2026-06-24",
   terms: "2026-06-24",
 } as const;
+
+function page(path: string, lastModified: string, priority: number) {
+  return { url: `${BASE_URL}${path}`, lastModified, changeFrequency: "monthly" as const, priority };
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -28,12 +39,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...Object.values(SERVICES).map((service) => ({
-      url: `${BASE_URL}${service.href}`,
-      lastModified: LAST_MODIFIED.services,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
+    page("/services", LAST_MODIFIED.services, 0.9),
+    ...Object.values(SERVICES).map(({ href }) => page(href, LAST_MODIFIED.services, 0.9)),
+    page("/pricing", LAST_MODIFIED.pricing, 0.9),
+    page("/work", LAST_MODIFIED.work, 0.9),
+    ...CASE_STUDIES.map(({ slug }) => page(`/work/${slug}`, LAST_MODIFIED.work, 0.7)),
+    page("/about", LAST_MODIFIED.about, 0.8),
+    page("/industries/energy", LAST_MODIFIED.energy, 0.8),
+    page("/izrada-sajta-nis", LAST_MODIFIED.izradaSajta, 0.8),
+    page("/insights", Object.values(INSIGHTS).map((item) => item.updated).sort().at(-1)!, 0.6),
+    ...Object.values(INSIGHTS).map((item) => page(item.href, item.updated, 0.6)),
     {
       url: `${BASE_URL}/contact`,
       lastModified: LAST_MODIFIED.contact,
