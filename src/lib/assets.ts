@@ -21,6 +21,12 @@ export const assets = {
   milicClip: `${base}/milic-vasic.mp4`,
   milicPoster: `${base}/milic-vasic-poster.jpg`,
 
+  // iOS section: silent loop inside the phone, and the full film with
+  // voiceover that opens in the lightbox. Same cut, so the timings match.
+  outliersApp: `${base}/outliers-app.mp4`,
+  outliersAppPoster: `${base}/outliers-app-poster.jpg`,
+  outliersPromo: `${base}/outliers-promo.mp4`,
+
   // Avatars / people
   avatar1: `${base}/5f990a24a24152550f2716889342206c091b32ae.png`,
   avatar2: `${base}/d27c7b900ab46fe66c41ba770bcad8fe69d96d75.png`,

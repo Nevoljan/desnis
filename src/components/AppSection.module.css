@@ -1,0 +1,268 @@
+.section {
+  position: relative;
+  padding-block: 32px;
+}
+
+.card {
+  display: grid;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1c1c1e;
+}
+
+.copy {
+  padding: 28px 20px 0;
+}
+
+.heading {
+  font-size: clamp(30px, 9vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+}
+
+.serif {
+  font-size: 1.125em;
+  white-space: nowrap;
+}
+
+.lead {
+  margin-top: 16px;
+  max-width: 480px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 500px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+  color: rgb(255 255 255 / 0.75);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.tag:hover {
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+
+.tag[data-active="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #0b0b0c;
+}
+
+.actions {
+  margin-top: 28px;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: min(440px, 100vw + 60px);
+  margin-top: 36px;
+  --w: min(270px, 100vw - 100px);
+  --top: 0px;
+}
+
+/* iPhone, sized from its width. The card cuts it off at the bottom. */
+.phone {
+  z-index: 0;
+  flex: none;
+  position: relative;
+  width: var(--w);
+  padding: calc(var(--w) * 0.03);
+  border-radius: calc(var(--w) * 0.175);
+  background: #000;
+  box-shadow:
+    inset 0 0 0 1px #17181a,
+    0 0 0 1.5px #8b9096,
+    0 0 0 3px #3d4146,
+    0 0 0 3.5px #a3a8ae,
+    0 24px 48px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Side buttons */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 3px;
+  background: #6d7278;
+}
+
+.phone::before {
+  left: -5.5px;
+  top: 19%;
+  height: 6%;
+  border-radius: 2px 0 0 2px;
+  box-shadow:
+    0 calc(var(--w) * 0.18) 0 #6d7278,
+    0 calc(var(--w) * 0.34) 0 #6d7278;
+}
+
+.phone::after {
+  right: -5.5px;
+  top: 27%;
+  height: 13%;
+  border-radius: 0 2px 2px 0;
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 402 / 874;
+  border-radius: calc(var(--w) * 0.145);
+  background: #000;
+  isolation: isolate;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+
+/* (874 / 402) / (16 / 9): just enough to reach the screen's full height. */
+.video[data-fill="true"] {
+  transform: scale(1.2231);
+}
+
+/* Chat and logo shots: crush the app's near-black so the film's edges vanish,
+   and lift them into the visible part of the phone. */
+.video[data-fill="false"] {
+  transform: translateY(-12%);
+  filter: contrast(1.1);
+}
+
+.island {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  width: 29%;
+  height: 3.9%;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+/* Covers the visible part of the phone, down to the card's edge. */
+.watch {
+  position: absolute;
+  z-index: 1;
+  top: var(--top);
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--w);
+  padding-bottom: 24px;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 12px 16px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  /* Dark glass: the film opens on a near-white shot. */
+  background: rgb(28 28 30 / 0.7);
+  backdrop-filter: blur(16px);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  color: #fff;
+  transition: background-color 0.3s;
+}
+
+.watch:hover .pill {
+  background: rgb(70 70 74 / 0.75);
+}
+
+/* The card clips the button itself, so the ring goes on the pill. */
+.watch:focus-visible {
+  outline: none;
+}
+
+.watch:focus-visible .pill,
+.tag:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) 344px;
+    min-height: 480px;
+  }
+
+  .copy {
+    align-self: center;
+    padding: 40px 12px 40px 32px;
+  }
+
+  .stage {
+    height: auto;
+    margin-top: 0;
+    padding: 0;
+    --w: 270px;
+    --top: 40px;
+  }
+
+  .phone {
+    position: absolute;
+    top: var(--top);
+    left: 37px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) 480px;
+    min-height: 520px;
+  }
+
+  .copy {
+    padding: 48px 0 48px 56px;
+  }
+
+  .heading {
+    font-size: clamp(40px, 3.4vw, 48px);
+    letter-spacing: -1.44px;
+  }
+
+  .stage {
+    --w: 360px;
+    --top: 48px;
+  }
+
+  .phone {
+    left: 60px;
+  }
+}

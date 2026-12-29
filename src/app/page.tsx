@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Testimonials } from "@/components/Testimonials";
+import { AppSection } from "@/components/AppSection";
 import { Services } from "@/components/Services";
 import { NewEra } from "@/components/NewEra";
 import { Pricing } from "@/components/Pricing";
@@ -29,6 +30,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Testimonials />
+      <AppSection />
 
       {/* Single atmospheric backdrop: starts just below the "What we do" header
           and text, fades out around the top of the pricing cards (matches Figma
