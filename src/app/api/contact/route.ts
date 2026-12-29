@@ -12,6 +12,7 @@ const esc = (v: unknown) =>
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    console.error("[contact] RESEND_API_KEY is not set, submission not sent");
     return Response.json({ error: "Email is not configured yet." }, { status: 500 });
   }
 
@@ -49,6 +50,7 @@ export async function POST(request: Request) {
   });
 
   if (error) {
+    console.error("[contact] Resend rejected the email:", error);
     return Response.json({ error: "Could not send your message." }, { status: 502 });
   }
   return Response.json({ ok: true });
